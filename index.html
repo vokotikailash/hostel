@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="University Hostel Room Booking System - Book your hostel room easily">
+    <title>University Hostel Booking System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo" id="logo-home">
+                <span class="material-icons-round logo-icon">apartment</span>
+                <h1>UniHostel</h1>
+            </div>
+
+            <!-- Nav Tabs -->
+            <div class="nav-tabs" id="nav-tabs">
+                <button class="nav-tab active" id="nav-tab-home" title="Home">
+                    <span class="material-icons-round">home</span>
+                    <span class="nav-tab-label">Home</span>
+                </button>
+                <button class="nav-tab" id="nav-tab-feedback" title="Feedback">
+                    <span class="material-icons-round">feedback</span>
+                    <span class="nav-tab-label">Feedback</span>
+                    <span class="feedback-count" id="feedback-count" style="display:none"></span>
+                </button>
+            </div>
+
+            <!-- Global Search -->
+            <div class="search-container" id="search-container">
+                <span class="material-icons-round search-icon">search</span>
+                <input type="text" id="global-search" placeholder="Search rooms or students..." autocomplete="off">
+                <div class="search-results" id="search-results"></div>
+            </div>
+
+            <nav class="breadcrumb" id="breadcrumb"></nav>
+            <div class="header-stats" id="header-stats"></div>
+            <div class="user-badge" id="user-badge">
+                <span class="material-icons-round user-badge-icon" id="user-badge-icon">person</span>
+                <div class="user-badge-info">
+                    <span class="user-badge-name" id="user-badge-name"></span>
+                    <span class="user-badge-role" id="user-badge-role"></span>
+                </div>
+                <button class="btn-logout" id="btn-logout" title="Logout">
+                    <span class="material-icons-round">logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Block Selection View -->
+        <section id="view-blocks" class="view active">
+            <div class="view-header">
+                <h2 class="view-title">
+                    <span class="material-icons-round">domain</span>
+                    Select Your Block
+                </h2>
+                <p class="view-subtitle">Choose a hostel block to view available rooms</p>
+            </div>
+            <div class="blocks-grid" id="blocks-grid"></div>
+        </section>
+
+        <!-- Floor & Rooms View -->
+        <section id="view-floors" class="view">
+            <div class="view-header">
+                <button class="btn-back" id="btn-back-blocks">
+                    <span class="material-icons-round">arrow_back</span>
+                    Back to Blocks
+                </button>
+                <h2 class="view-title" id="floor-view-title">
+                    <span class="material-icons-round">layers</span>
+                    Hostel Blocks
+                </h2>
+                <p class="view-subtitle">Select a floor to view rooms</p>
+            </div>
+            <div class="floor-tabs" id="floor-tabs"></div>
+            <!-- Main Rooms Grid -->
+            <div class="rooms-section" id="rooms-section"></div>
+        </section>
+
+        <!-- Feedback View -->
+        <section id="view-feedback" class="view">
+            <div class="view-header">
+                <h2 class="view-title">
+                    <span class="material-icons-round">feedback</span>
+                    Hostel Feedback
+                </h2>
+                <p class="view-subtitle" id="feedback-subtitle">Report and track hostel maintenance issues</p>
+            </div>
+            <div id="feedback-content"></div>
+        </section>
+
+        <!-- Room Detail Modal -->
+        <div class="modal-overlay" id="modal-overlay">
+            <div class="modal" id="room-modal">
+                <div class="modal-header">
+                    <h3 id="modal-title">Room Details</h3>
+                    <button class="modal-close" id="modal-close">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="modal-body"></div>
+            </div>
+        </div>
+
+        <!-- Booking Form Modal -->
+        <div class="modal-overlay" id="booking-modal-overlay">
+            <div class="modal" id="booking-modal" style="max-width: 400px;">
+                <div class="modal-header">
+                    <h3 id="booking-modal-title" style="display: flex; align-items: center; gap: 8px;">
+                        <span class="material-icons-round">edit_note</span>
+                        Book a Bed
+                    </h3>
+                    <button class="modal-close" id="booking-modal-close">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="booking-modal-body" style="padding: 0;"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
